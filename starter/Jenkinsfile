@@ -6,9 +6,14 @@ pipeline {
                 checkout scm
             }
         }
+        stage('Package') {
+            steps {
+                sh 'docker run --rm -v "$(pwd)/starter:/app" -w /app maven:3.9-eclipse-temurin-21 mvn -B package'
+            }
+        }
         stage('Build Image') {
             steps {
-                sh 'docker build -t team-skeleton .'
+                sh 'docker build -t team-skeleton starter'
             }
         }
         stage('Smoke Test') {
