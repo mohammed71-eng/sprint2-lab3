@@ -6,6 +6,11 @@ pipeline {
                 checkout scm
             }
         }
+        stage('Package') {
+            steps {
+                sh 'cd starter && mvn -B package'
+            }
+        }
         stage('Build Image') {
             steps {
                 sh 'docker build -t team-skeleton starter'
